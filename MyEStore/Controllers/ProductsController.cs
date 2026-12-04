@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyEStore.Entities;
+using MyEStore.Models;
 
 namespace MyEStore.Controllers
 {
@@ -12,6 +13,8 @@ namespace MyEStore.Controllers
             _ctx = ctx;
         }
 
+        [HttpGet("~/san-pham/{slug}-{id:int}.html")]
+        [HttpGet("/Products/Details/{id:int}")]
         public IActionResult Details(int id)
         {
             var product = _ctx.HangHoas.FirstOrDefault(p => p.MaHh == id);
@@ -20,7 +23,16 @@ namespace MyEStore.Controllers
 
         public IActionResult Index()
         {
-            return View();
+        var products = _ctx.HangHoas
+            .Select(p => new HangHoaVM
+            {
+                MaHh = p.MaHh,
+                TenHh = p.TenHh,
+                DonGia = p.DonGia ?? 0,
+                Hinh = p.Hinh
+            })
+            .ToList();
+            return View(products);
         }
     }
 }

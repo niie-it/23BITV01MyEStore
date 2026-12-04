@@ -1,0 +1,19 @@
+﻿@model List<MyEStore.Models.HangHoaVM>
+@{
+	ViewData["Title"] = "Home Page";
+}
+
+<h2>Danh sách sản phẩm</h2>
+@foreach (var product in Model)
+{
+	<div class="product">
+		<h3>@product.TenHh</h3>
+		<p>Giá: @product.DonGia.ToString("C")</p>
+		<a asp-action="Details" asp-route-id="@product.MaHh" class="btn btn-primary">
+			<img src="@product.Hinh" alt="@product.TenHh" />
+		</a>
+		<a href="~/san-pham/@product.TenHh.ToSlug()-@(product.MaHh.ToString()).html" class="btn btn-secondary">
+			Xem chi tiết
+		</a>
+	</div>
+}
